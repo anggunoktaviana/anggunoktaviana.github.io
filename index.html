@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elegance Store - Fashion Minimalis & Soft</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <style>
+        /* 🎨 PALET WARNA SOFT (SAGE GREEN & SOFT PEACH) */
+        :root {
+            --primary-color: #8b9678; /* Sage Green - Lembut dan Menenangkan */
+            --accent-color: #F8B4A4; /* Soft Peach - Aksen Hangat */
+            --background-light: #FAFAFA; /* Light Off-White */
+            --text-dark: #3A3A3A; /* Dark Gray - Lebih lembut dari hitam pekat */
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Poppins', sans-serif;
+        }
+
+        /* GLOBAL STYLES */
+        body {
+            font-family: var(--font-body);
+            color: var(--text-dark);
+            background-color: var(--background-light);
+            scroll-behavior: smooth;
+        }
+
+        h1, h2, h3 { font-family: var(--font-heading); }
+        .text-primary-soft { color: var(--primary-color); }
+        .text-accent-soft { color: var(--accent-color); }
+
+        /* NAVBAR */
+        .navbar {
+            background-color: white !important;
+            box-shadow: 0 1px 8px rgba(0,0,0,0.04); /* Shadow lebih tipis */
+        }
+        .navbar-brand { 
+            font-family: var(--font-heading); 
+            font-weight: 700;
+        }
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary-color) !important;
+            border-bottom: 2px solid var(--primary-color);
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            /* Warna Overlay Soft Sage */
+            background: linear-gradient(rgba(141, 158, 111, 0.6), rgba(163, 177, 138, 0.7)), 
+                        url('https://images.unsplash.com/photo-1596700812613-2d921b777a82?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            height: 85vh;
+            color: white;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            border-radius: 0 0 30px 30px; /* Sudut lebih lembut */
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        .hero h1 {
+            font-size: 4rem; /* Ukuran sedikit dikecilkan */
+            font-weight: 700;
+        }
+
+        /* TOMBOL UTAMA */
+        .btn-primary-custom {
+            background-color: var(--primary-color);
+            border: none;
+            color: white;
+            font-weight: 500;
+            transition: background-color 0.3s, transform 0.3s;
+        }
+        .btn-primary-custom:hover {
+            background-color: #8D997A; /* Darker Sage */
+            transform: translateY(-1px);
+        }
+        .btn-accent {
+            background-color: var(--accent-color);
+            border-color: var(--accent-color);
+            color: var(--text-dark); /* Teks gelap pada latar terang */
+        }
+        .btn-accent:hover {
+            background-color: #EFA695;
+            border-color: #EFA695;
+            color: var(--text-dark);
+        }
+
+        /* KARTU PRODUK */
+        .product-card {
+            border: 1px solid #eee; /* Tambah border tipis */
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05); /* Shadow sangat lembut */
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-radius: 10px;
+            overflow: hidden;
+            background-color: white;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(163, 177, 138, 0.3); /* Shadow dengan warna Primary */
+        }
+        .product-card img {
+            height: 300px; 
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .product-card:hover img {
+            transform: scale(1.03);
+        }
+
+        /* KERANJANG MENGAMBANG */
+        #cart-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: var(--accent-color);
+            color: var(--text-dark);
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 1050;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            font-size: 1.5rem;
+        }
+
+        /* MODAL KERANJANG */
+        .modal-footer .btn-success {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        .modal-footer .btn-success:hover {
+            background-color: #8D997A;
+            border-color: #8D997A;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: var(--primary-color);
+            color: white;
+        }
+        footer a {
+            color: var(--accent-color);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top">
+        <div class="container">
+            <a class="navbar-brand text-primary-soft" href="#">Elegance<span class="text-accent-soft">Store</span> 🌿</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#products">Produk</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#about">Tentang Kami</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero mb-5">
+        <div class="container text-shadow">
+            <h1>Gaya Minimalis. <span class="text-accent-soft">Sentuhan Alam.</span></h1>
+            <p class="lead mt-3 fw-light">Koleksi pakaian soft tone dan nyaman untuk gaya hidup yang tenang.</p>
+            <a href="#products" class="btn btn-lg btn-accent mt-4">Lihat Koleksi <i class="bi bi-arrow-right"></i></a>
+        </div>
+    </section>
+    
+    <div id="cart-icon" data-bs-toggle="modal" data-bs-target="#cartModal">
+        <i class="bi bi-bag-fill"></i> 
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="cart-count">0</span>
+    </div>
+
+    <section id="products" class="container py-5">
+        <h2 class="text-center mb-5 text-primary-soft">Koleksi <span class="text-accent-soft">Terbaru</span> 👚</h2>
+        
+        <div class="row g-4" id="product-list">
+            </div>
+        
+    </section>
+
+    <hr class="my-5 opacity-25">
+
+    <section id="about" class="container py-5 text-center">
+        <h2 class="mb-4 text-primary-soft">Filosofi <span class="text-accent-soft">Kami</span></h2>
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <p class="lead">
+                  Kami percaya bahwa pakaian adalah investasi, bukan pengeluaran. elegancestrore didedikasikan untuk menghadirkan karya fashion yang melampaui tren sesaat. Setiap helai pakaian dipilih karena keahlian menjahitnya yang sempurna, kualitas material terbaik, dan kemampuan untuk membuat pemakainya merasa percaya diri, kuat, dan abadi di setiap kesempatan. Kami menjual gaya, bukan sekadar busana.
+                <a href="#contact" class="btn btn-outline-dark mt-3">Bergabung dengan Komunitas Kami</a>
+            </div>
+        </div>
+    </section>
+    
+    <section id="contact" class="bg-white py-5">
+        <div class="container">
+            <h2 class="text-center mb-5 text-primary-soft">Hubungi <span class="text-accent-soft">Kami</span> 📞</h2>
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="p-4 rounded shadow-sm" style="border: 1px solid var(--primary-color);">
+                        <form>
+                            <div class="mb-3">
+                                <label for="name" class="form-label">Nama Lengkap</label>
+                                <input type="text" class="form-control" id="name" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email</label>
+                                <input type="email" class="form-control" id="email" required>
+                            </div>
+                            <div class="mb-3">
+                                <label for="message" class="form-label">Pesan</label>
+                                <textarea class="form-control" id="message" rows="4" required></textarea>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">Kirim Pesan</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 mt-5">
+        <div class="container">
+            <p class="mb-2">&copy; 2025 Elegance Store. All Rights Reserved.</p>
+            <p class="mb-0">
+                <a href="#">Privasi</a> | 
+                <a href="#">Ketentuan</a> | 
+                <a href="https://wa.me/6281234567890" target="_blank">WhatsApp Kami</a>
+            </p>
+        </div>
+    </footer>
+
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-light">
+                    <h5 class="modal-title text-primary-soft"><i class="bi bi-bag-check-fill me-2"></i>Keranjang Belanja</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cart-items">
+                    </div>
+                <div class="modal-footer d-flex justify-content-between">
+                    <strong class="fs-5 text-primary-soft">Total: Rp <span id="cart-total">0</span></strong>
+                    <button class="btn btn-primary-custom" onclick="checkout()">
+                        <i class="bi bi-whatsapp me-2"></i> Checkout via WA
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Data Produk (Sama seperti sebelumnya, hanya ganti warna tampilan)
+        const products = [
+            { name: "Kemeja Linen Sage", category: "Atasan", image: "https://p16-oec-va.ibyteimg.com/tos-maliva-i-o3syd03w52-us/b5c29b84a74c4b9f8318a09b39c3de7d~tplv-o3syd03w52-resize-webp:800:800.webp?dr=15584&t=555f072d&ps=933b5bde&shp=6ce186a1&shcp=e1be8f53&idc=my&from=1826719393", price: 350000 },
+            { name: "Blazer Soft Cream", category: "Blazer", image: "https://www.benangjarum.com/cdn/shop/files/MabelTextureBlazer-Cream01.jpg?v=1736220342&width=1445", price: 480000 },
+            { name: "Kaos Polos Katun", category: "Atasan", image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSoBm-sk1E7a2R1Y3KhdKi2pZBKo96abAgaqw&s", price: 150000 },
+            { name: "Celana Panjang Beige", category: "Bawahan", image: "https://dynamic.zacdn.com/EgaM_zq89ixbinDhtHL84jMH8wg=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/lezahrasignature-7466-1869694-1.jpg", price: 330000 },
+        ];
+
+        let cart = {};
+        const waNumber = "6281234567890"; // Ganti dengan nomor WhatsApp Anda
+
+        // --- FUNGSI UTAMA ---
+
+        /**
+         * 1. Merender (menampilkan) daftar produk ke halaman HTML.
+         */
+        function renderProducts() {
+            const productList = document.getElementById('product-list');
+            productList.innerHTML = '';
+            
+            products.forEach(p => {
+                const col = document.createElement('div');
+                col.className = 'col-lg-3 col-md-6';
+                col.innerHTML = `
+                    <div class="card product-card h-100">
+                        <img src="${p.image}" class="card-img-top" alt="${p.name}">
+                        <div class="card-body text-center">
+                            <h5 class="card-title fw-bold">${p.name}</h5>
+                            <p class="text-muted">${p.category}</p>
+                            <h4 class="text-primary-soft fw-bold">Rp ${p.price.toLocaleString('id-ID')}</h4>
+                            <button class="btn btn-primary-custom w-100 mt-2" onclick="addToCart('${p.name}')">
+                                <i class="bi bi-cart-plus-fill me-1"></i> Tambah ke Keranjang
+                            </button>
+                        </div>
+                    </div>
+                `;
+                productList.appendChild(col);
+            });
+        }
+
+        /**
+         * 2. Menambahkan atau menambah kuantitas produk ke objek keranjang (cart).
+         */
+        function addToCart(name) {
+            const product = products.find(p => p.name === name);
+            if (cart[name]) {
+                cart[name].qty++;
+            } else {
+                cart[name] = { ...product, qty: 1 };
+            }
+            updateCart();
+            alert(`${name} ditambahkan ke keranjang!`);
+        }
+
+        /**
+         * 3. Memperbarui tampilan Keranjang (Modal dan Floating Icon Count).
+         */
+        function updateCart() {
+            let count = 0;
+            let total = 0;
+            const cartItemsContainer = document.getElementById('cart-items');
+            cartItemsContainer.innerHTML = '';
+
+            for (let key in cart) {
+                const item = cart[key];
+                count += item.qty;
+                total += item.price * item.qty;
+
+                const div = document.createElement('div');
+                div.className = 'cart-item';
+                div.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="flex-grow-1">
+                        <div class="fw-bold">${item.name}</div>
+                        <small class="text-muted">Rp ${item.price.toLocaleString('id-ID')}</small>
+                    </div>
+                    <div class="d-flex align-items-center">
+                        <button class="btn btn-sm btn-outline-secondary me-2" onclick="changeQty('${key}', -1)">-</button>
+                        <span class="fw-bold">${item.qty}</span>
+                        <button class="btn btn-sm btn-outline-secondary ms-2" onclick="changeQty('${key}', 1)">+</button>
+                    </div>
+                `;
+                cartItemsContainer.appendChild(div);
+            }
+
+            if (count === 0) {
+                cartItemsContainer.innerHTML = '<p class="text-center text-muted py-3">Keranjang Anda masih kosong.</p>';
+            }
+
+            document.getElementById('cart-count').textContent = count;
+            document.getElementById('cart-total').textContent = total.toLocaleString('id-ID');
+        }
+
+        /**
+         * 4. Mengubah jumlah produk di keranjang (dipanggil dari tombol +/- di Modal).
+         */
+        function changeQty(name, delta) {
+            cart[name].qty += delta;
+            if (cart[name].qty <= 0) {
+                delete cart[name];
+            }
+            updateCart();
+        }
+
+        /**
+         * 5. Membuat pesan pesanan dan mengarahkan ke WhatsApp untuk Checkout.
+         */
+        function checkout() {
+            if (Object.keys(cart).length === 0) {
+                alert("Keranjang Anda kosong! Silakan tambahkan produk terlebih dahulu.");
+                return;
+            }
+            
+            let message = "Halo Elegance Store, saya ingin memesan produk berikut:\n";
+            let total = 0;
+
+            for (let key in cart) {
+                const item = cart[key];
+                message += ` - ${item.name} (x${item.qty}) - Rp ${item.price.toLocaleString('id-ID')}/pcs\n`;
+                total += item.price * item.qty;
+            }
+            
+            message += `\nTotal Belanja: Rp ${total.toLocaleString('id-ID')}\n\nMohon konfirmasi ketersediaan stok dan total pembayaran. Terima kasih!`;
+            
+            // Buka link WhatsApp dengan pesan yang sudah di-encode
+            window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        // INISIALISASI APLIKASI
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts();
+            updateCart();
+        });
+    </script>
+</body>
+</html>
